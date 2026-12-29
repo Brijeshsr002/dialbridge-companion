@@ -70,6 +70,69 @@
             android:text="Stop Bridge Service" />
 
         <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:text="AI answering"
+            android:textColor="#0F172A"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Needs AI Desk open on your PC, on the same Wi-Fi."
+            android:textColor="#64748B"
+            android:textSize="13sp" />
+
+        <Switch
+            android:id="@+id/switchAiAnswer"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="8dp"
+            android:text="AI answers incoming calls"
+            android:textColor="#0F172A"
+            android:textSize="15sp" />
+
+        <EditText
+            android:id="@+id/inputPcAddress"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="8dp"
+            android:hint="PC address (like 192.168.1.5:8788)"
+            android:inputType="textUri"
+            android:paddingHorizontal="12dp"
+            android:background="#FFFFFF" />
+
+        <EditText
+            android:id="@+id/inputLinkCode"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="12dp"
+            android:hint="Link code from AI Desk"
+            android:inputType="textVisiblePassword"
+            android:paddingHorizontal="12dp"
+            android:background="#FFFFFF" />
+
+        <EditText
+            android:id="@+id/inputOnlyNumber"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="12dp"
+            android:hint="Answer only this number (empty = all callers)"
+            android:inputType="phone"
+            android:paddingHorizontal="12dp"
+            android:background="#FFFFFF" />
+
+        <Button
+            android:id="@+id/btnTestPc"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="12dp"
+            android:text="Test PC Link" />
+
+        <TextView
             android:id="@+id/textStatus"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

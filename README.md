@@ -28,3 +28,14 @@ gradle assembleDebug
 2. Disable battery optimization for **DialBridge Companion** so the foreground room service stays active.
 3. Paste an API key generated from **DialBridge Web Console > API & Webhooks**.
 4. Tap **Start Bridge Service**.
+
+## AI answering (2.5.0)
+
+The app can answer incoming calls for an AI receptionist that runs in **AI Desk** on your PC.
+
+- Off by default. Switch on **AI answers incoming calls** in the app.
+- The app answers after 3 seconds, then tells AI Desk that a call started and ended. It sends no phone numbers and no sound.
+- The call's sound reaches the PC by speakerphone or a sound cable, not through this app.
+- **Answer only this number** limits it to one caller for testing.
+- An AI call is ended after 10 minutes.
+- Plain HTTP is allowed only to a private network address (the PC). The DialBridge server still needs HTTPS.

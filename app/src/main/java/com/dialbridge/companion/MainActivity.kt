@@ -7,6 +7,7 @@ import android.os.Build
 import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
+import android.widget.Switch
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -50,6 +51,54 @@ class MainActivity : AppCompatActivity() {
 
         if (BridgeService.isRunning) statusText.text = "Bridge service running"
 
+        val aiSwitch = findViewById<Switch>(R.id.switchAiAnswer)
+        val pcInput = findViewById<EditText>(R.id.inputPcAddress)
+        val codeInput = findViewById<EditText>(R.id.inputLinkCode)
+        val onlyInput = findViewById<EditText>(R.id.inputOnlyNumber)
+        val btnTestPc = findViewById<Button>(R.id.btnTestPc)
+
+        aiSwitch.isChecked = BridgeConfig.isAiAnswerOn(this)
+        pcInput.setText(BridgeConfig.getPcAddress(this))
+        codeInput.setText(BridgeConfig.getLinkCode(this))
+        onlyInput.setText(BridgeConfig.getOnlyNumber(this))
+
+        fun saveAi(): Boolean {
+            val on = aiSwitch.isChecked
+            val pc = pcInput.text.toString().trim()
+            val code = codeInput.text.toString().trim()
+            val only = onlyInput.text.toString().trim()
+            val problem = when {
+                on && !PcLink.isValidAddress(pc) -> "Enter the PC address shown by AI Desk, like 192.168.1.5:8788"
+                on && code.isBlank() -> "Enter the link code from AI Desk"
+                only.isNotBlank() && only.count { it.isDigit() } < 10 -> "Enter the full test number, or leave it empty"
+                else -> null
+            }
+            if (problem != null) {
+                Toast.makeText(this, problem, Toast.LENGTH_LONG).show()
+                return false
+            }
+            BridgeConfig.saveAi(this, on, pc, code, only)
+            return true
+        }
+
+        // Switching off takes effect at once. Switching on needs valid settings.
+        aiSwitch.setOnCheckedChangeListener { button, checked ->
+            if (!checked) {
+                BridgeConfig.setAiAnswer(this, false)
+            } else if (!saveAi()) {
+                button.isChecked = false
+            }
+        }
+
+        btnTestPc.setOnClickListener {
+            if (!saveAi()) return@setOnClickListener
+            statusText.text = "Checking the PC link..."
+            Thread {
+                val problem = PcLink.send(applicationContext, "test")
+                runOnUiThread { statusText.text = problem ?: "PC link works" }
+            }.start()
+        }
+
         btnPermissions.setOnClickListener {
             ActivityCompat.requestPermissions(this, requiredPermissions, 42)
         }
@@ -60,6 +109,8 @@ class MainActivity : AppCompatActivity() {
                 ActivityCompat.requestPermissions(this, requiredPermissions, 42)
                 return@setOnClickListener
             }
+
+            if (!saveAi()) return@setOnClickListener
 
             val url = serverInput.text.toString().trim()
             val key = apiKeyInput.text.toString().trim()

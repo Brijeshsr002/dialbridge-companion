@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plain HTTP is allowed only so the app can reach AI Desk on the same Wi-Fi.
+     The code still requires https:// for the DialBridge server (BridgeService, SmsReceiver)
+     and a private network address for the PC (PcLink). -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

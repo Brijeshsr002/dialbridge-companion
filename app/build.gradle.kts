@@ -11,8 +11,8 @@ android {
         applicationId = "com.dialbridge.companion"
         minSdk = 26
         targetSdk = 35
-        versionCode = 3
-        versionName = "2.4.2"
+        versionCode = 4
+        versionName = "2.5.0"
     }
 
     buildTypes {
