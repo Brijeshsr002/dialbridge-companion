@@ -2,8 +2,8 @@
 
 Ready-to-build Kotlin Android Studio project pre-configured for your DialBridge room.
 
-- **Room ID:** `rm_213d84e0`
-- **Pairing Code:** `544783`
+- **Room ID:** `rm_b5860906`
+- **Pairing Code:** `864453`
 - **Default Server URL:** `https://dilbridge-750900219956.asia-east1.run.app`
 
 ## Option 1: Build a Real APK in the Cloud (No Android Studio Required)

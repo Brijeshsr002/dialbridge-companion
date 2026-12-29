@@ -4,8 +4,8 @@ import android.content.Context
 
 object BridgeConfig {
     const val DEFAULT_SERVER_URL = "https://dilbridge-750900219956.asia-east1.run.app"
-    const val DEFAULT_ROOM_ID = "rm_213d84e0"
-    const val DEFAULT_PAIRING_CODE = "544783"
+    const val DEFAULT_ROOM_ID = "rm_b5860906"
+    const val DEFAULT_PAIRING_CODE = "864453"
 
     private const val PREFS_NAME = "dialbridge_prefs"
     private const val KEY_SERVER_URL = "server_url"

@@ -31,7 +31,7 @@ class BridgeService : Service() {
         super.onCreate()
         isRunning = true
         createNotificationChannel()
-        startForeground(NOTIFICATION_ID, buildNotification("Listening to room rm_213d84e0"))
+        startForeground(NOTIFICATION_ID, buildNotification("Listening to room ${BridgeConfig.DEFAULT_ROOM_ID}"))
         startSyncLoop()
     }
 
@@ -94,7 +94,7 @@ class BridgeService : Service() {
                                         }
                                     }
                                 }
-                                updateNotification("Connected to room rm_213d84e0")
+                                updateNotification("Connected to room ${BridgeConfig.DEFAULT_ROOM_ID}")
                             } else {
                                 updateNotification("Auth check HTTP ${response.code}")
                             }
