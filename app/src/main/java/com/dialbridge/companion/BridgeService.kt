@@ -29,6 +29,7 @@ class BridgeService : Service() {
 
     override fun onCreate() {
         super.onCreate()
+        isRunning = true
         createNotificationChannel()
         startForeground(NOTIFICATION_ID, buildNotification("Listening to room rm_213d84e0"))
         startSyncLoop()
@@ -39,6 +40,7 @@ class BridgeService : Service() {
     }
 
     override fun onDestroy() {
+        isRunning = false
         scope.cancel()
         super.onDestroy()
     }
@@ -66,6 +68,8 @@ class BridgeService : Service() {
                                 val commands = json.optJSONArray("commands")
                                 if (commands != null) {
                                     for (i in 0 until commands.length()) {
+                                        // Stop may be tapped while a request is in flight
+                                        if (!isRunning) break
                                         val cmd = commands.optJSONObject(i) ?: continue
                                         val type = cmd.optString("type").lowercase()
                                         val action = cmd.optString("command").ifBlank { cmd.optString("action") }.uppercase()
@@ -129,11 +133,17 @@ class BridgeService : Service() {
     }
 
     private fun updateNotification(text: String) {
+        if (!isRunning) return
         val manager = getSystemService(NotificationManager::class.java)
         manager.notify(NOTIFICATION_ID, buildNotification(text))
     }
 
     companion object {
+        /** True only while the bridge is on. Nothing is forwarded or executed otherwise. */
+        @Volatile
+        var isRunning = false
+            private set
+
         private const val CHANNEL_ID = "dialbridge_bridge_channel"
         private const val NOTIFICATION_ID = 1001
     }

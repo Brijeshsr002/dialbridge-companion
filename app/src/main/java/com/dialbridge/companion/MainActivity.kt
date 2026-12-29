@@ -48,6 +48,8 @@ class MainActivity : AppCompatActivity() {
         apiKeyInput.setText(BridgeConfig.getApiKey(this))
         roomInfo.text = "Room: ${BridgeConfig.DEFAULT_ROOM_ID}  |  Code: ${BridgeConfig.DEFAULT_PAIRING_CODE}"
 
+        if (BridgeService.isRunning) statusText.text = "Bridge service running"
+
         btnPermissions.setOnClickListener {
             ActivityCompat.requestPermissions(this, requiredPermissions, 42)
         }
